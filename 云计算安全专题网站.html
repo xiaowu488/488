@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>云计算与网络安全专题</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 2rem;
+        }
+        .card {
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        .search-box {
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        .paper-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">云安全技术</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#trends">最新动态</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#research">最新成果</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#technology">技术解析</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#resources">学习资源</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4">云计算技术与网络安全</h1>
+            <p class="lead">探索云原生安全的最新技术与发展趋势</p>
+        </div>
+    </section>
+
+    <!-- 主要内容 -->
+    <div class="container">
+        <!-- 数据可视化 -->
+        <section id="visualization">
+            <h2 class="mb-4">云安全态势可视化</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">云安全威胁分布</h5>
+                            <canvas id="threatChart" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">云安全技术应用趋势</h5>
+                            <canvas id="trendChart" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 搜索功能 -->
+        <section class="search-box mt-5">
+            <h2 class="mb-4">云安全知识搜索</h2>
+            <div class="input-group mb-3">
+                <input type="text" id="searchInput" class="form-control" placeholder="输入关键词搜索云安全相关内容...">
+                <button class="btn btn-primary" type="button" id="searchButton">搜索</button>
+            </div>
+            <div id="searchResults" class="mt-3"></div>
+        </section>
+
+        <!-- 最新动态 -->
+        <section id="trends" class="mt-5">
+            <h2 class="mb-4">最新动态</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">云原生安全白皮书发布</h5>
+                            <p class="card-text">最新云原生安全技术白皮书正式发布，涵盖容器安全、服务网格安全等前沿内容。</p>
+                            <a href="#" class="btn btn-outline-primary">阅读更多</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">全球云安全峰会2023</h5>
+                            <p class="card-text">年度云安全峰会将在旧金山举行，聚焦多云环境下的安全挑战与解决方案。</p>
+                            <a href="#" class="btn btn-outline-primary">阅读更多</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">零信任架构新进展</h5>
+                            <p class="card-text">零信任安全架构在云环境中的应用取得新突破，多家企业已成功部署。</p>
+                            <a href="#" class="btn btn-outline-primary">阅读更多</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 最新成果 -->
+        <section id="research" class="mt-5">
+            <h2 class="mb-4">最新成果</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <h4>中文论文</h4>
+                    <div class="paper-item">
+                        <h5>云计算环境下的网络安全防护技术研究</h5>
+                        <p>作者：张某某, 李某某</p>
+                        <a href="https://kns.cnki.net/kcms2/article/abstract?v=VkQzIsHyPdhDDX6deGfYAxPzdGhxBP96V9X3d2en6wt_WX0XPVx3tU5BB0WP-mQP1hy-U5zxL6OoRcHa-WDRJZdocgqNlXEAdqJZwyWHHi2u6v23MzVApreW9q4K5tyEUx5LUmxcVtv9Fb49QhEqVoyPpXAOS5RZAYZ3zKTu6NX9txc2ESyWYg==&uniplatform=NZKPT&language=CHS" target="_blank">查看论文</a>
+                    </div>
+                    <div class="paper-item">
+                        <h5>基于深度学习的云安全威胁检测方法</h5>
+                        <p>作者：王某某, 赵某某</p>
+                        <a href="https://d.wanfangdata.com.cn/thesis/CiBUaGVzaXNOZXdTMjAyNTA2MTMyMDI1MDYxMzE2MTkxNhIJRDAzMTAwMzc5Ggg0djFmMjFtcQ%3D%3D" target="_blank">查看论文</a>
+                    </div>
+                    <div class="paper-item">
+                        <h5>多云环境下的数据安全共享机制</h5>
+                        <p>作者：刘某某, 陈某某</p>
+                        <a href="https://kns.cnki.net/kcms2/article/abstract?v=VkQzIsHyPdikiYaQtFXn03Ui-9CQNOOhTWdXEcnPqqK93t5AONcMbWZZAWnR6ZbIYL1B1dS6Yl6vc3dsj24aOb9u3ZZD7EaC9JGdI-FCPFd_r2HAoyetA3rPcboUlVhELXD81XNHp-9KAok582PJ-aGZlXhmp52rR4l6gvKDIk9lFiLnSYkZpA==&uniplatform=NZKPT&language=CHS" target="_blank">查看论文</a>
+                    </div>
+                    <div class="paper-item">
+                        <h5>容器安全隔离技术研究进展</h5>
+                        <p>作者：周某某, 吴某某</p>
+                        <a href="https://d.wanfangdata.com.cn/thesis/CiBUaGVzaXNOZXdTMjAyNTA2MTMyMDI1MDYxMzE2MTkxNhIJRDAzNjM0MTUzGghlNHF2bXBycQ%3D%3D" target="_blank">查看论文</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h4>英文论文</h4>
+                    <div class="paper-item">
+                        <h5>A Novel Approach to Cloud-Native Security</h5>
+                        <p>Authors: Smith J, Brown A</p>
+                        <a href="https://kns.cnki.net/kcms2/article/abstract?v=VkQzIsHyPdjzNJTfz4yW4GKtMtA_vQZo4hXtPYziCK_5ctS3EisDy_MxxkIglZ9wucdY1G9tr90JkuXJjAeludjeyvNcwbCUmPFhzzv04_JXotgyVGVuG6mlGPqmiyKFu0dMRzk2rOrrRH3WuLhc-gTZKh_nzHfNtfm_I0FLtrSBVTkKp_CupdqgXBbOaeYY1evtsrc3LwpCPdxgU-c3hA==&uniplatform=NZKPT&language=CHS" target="_blank">View Paper</a>
+                    </div>
+                    <div class="paper-item">
+                        <h5>Zero Trust Architecture in Cloud Environments</h5>
+                        <p>Authors: Johnson M, Lee S</p>
+                        <a href="https://kns.cnki.net/kcms2/article/abstract?v=VkQzIsHyPdjufwijsyFS3gnwa-QVXEP6zqJl-xcAFv8KXPj1XLWUCMAmJmkKhik6pKGYTAIuu9-b5tw6OGYX44TioLCHvdkdHeWZ5WNb648R8jhyWryuOmiMJySu02APqfb4LjjIvUAdp4rgJA0O2RBrXch2udCgaYZSXpkE8AXlpDI4tf0yrIYgzjgQjAJTqnHxmAdYe8hQqSdW0KeCHg==&uniplatform=NZKPT&language=CHS" target="_blank">View Paper</a>
+                    </div>
+                    <div class="paper-item">
+                        <h5>Machine Learning for Cloud Threat Detection</h5>
+                        <p>Authors: Wilson P, Davis R</p>
+                        <a href="https://kns.cnki.net/kcms2/article/abstract?v=VkQzIsHyPdhOvE1Ji1tXY37WZmpfeLqK4QTME4W34VVuVZsXhstkWNl6U62QIRAYu0pxEo1J0ZYIFRpuXrQenM5wbdreCU0UOgPBMoHjtHqoeINMd1y81rMDfCZ_2HLXcVASRtlTGYqegZlanKsOteVrwGAIA-u1ZuTmOknxeoatmcPue8PjuOJvFG7z68uVxOakKTlC1KgChgM23iZkBA==&uniplatform=NZKPT&language=CHS" target="_blank">View Paper</a>
+                    </div>
+                    <div class="paper-item">
+                        <h5>Secure Multi-cloud Data Management</h5>
+                        <p>Authors: Thompson L, Garcia M</p>
+                        <a href="https://kns.cnki.net/kcms2/article/abstract?v=VkQzIsHyPdiMF5J-9jclOn3uH7tw9NDm1Nulzcaw_zaUMg0o0dTfRmPtsKx6UgFyQJHOC4qgcfKJfAfd3EPGdgODOyd1MaTbmd55mFbI1NneUtvaVKLCjizkRMSjIpUy4RkSLRiFge2GTakeXP90gkugeY5SUO0Qujq88GnqfNJb3LizSJJaNpqpEYwDrIKk0RVRXTPzwKPrQfJXOSyFVg==&uniplatform=NZKPT&language=CHS" target="_blank">View Paper</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技术解析 -->
+        <section id="technology" class="mt-5">
+            <h2 class="mb-4">技术解析</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">云原生安全架构</h5>
+                            <p class="card-text">深入解析云原生环境下的安全架构设计原则和最佳实践。</p>
+                            <a href="#" class="btn btn-outline-primary">阅读更多</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">容器安全技术</h5>
+                            <p class="card-text">探讨容器运行时安全、镜像扫描和权限控制等关键技术。</p>
+                            <a href="#" class="btn btn-outline-primary">阅读更多</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container text-center">
+            <h3>制作团队</h3>
+            <p>吴晓旋 | 容婉玲 | 卢晴雨</p>
+            <p>© 2023 云计算与网络安全研究小组</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 初始化图表
+        document.addEventListener('DOMContentLoaded', function() {
+            // 威胁分布图
+            const threatCtx = document.getElementById('threatChart').getContext('2d');
+            const threatChart = new Chart(threatCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['数据泄露', '账户劫持', '内部威胁', 'API漏洞', 'DDoS攻击'],
+                    datasets: [{
+                        data: [35, 25, 20, 15, 5],
+                        backgroundColor: [
+                            '#FF6384',
+                            '#36A2EB',
+                            '#FFCE56',
+                            '#4BC0C0',
+                            '#9966FF'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                        }
+                    }
+                }
+            });
+
+            // 技术趋势图
+            const trendCtx = document.getElementById('trendChart').getContext('2d');
+            const trendChart = new Chart(trendCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2018', '2019', '2020', '2021', '2022', '2023'],
+                    datasets: [
+                        {
+                            label: '零信任架构',
+                            data: [20, 30, 45, 60, 75, 85],
+                            borderColor: '#FF6384',
+                            fill: false
+                        },
+                        {
+                            label: '云原生安全',
+                            data: [10, 25, 40, 65, 80, 95],
+                            borderColor: '#36A2EB',
+                            fill: false
+                        },
+                        {
+                            label: 'AI安全分析',
+                            data: [5, 15, 30, 50, 70, 90],
+                            borderColor: '#FFCE56',
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // 搜索功能
+            document.getElementById('searchButton').addEventListener('click', function() {
+                const query = document.getElementById('searchInput').value.trim();
+                if (query) {
+                    performSearch(query);
+                }
+            });
+
+            function performSearch(query) {
+                const results = [
+                    {
+                        title: '云原生安全白皮书',
+                        description: '详细介绍云原生环境下的安全挑战和解决方案',
+                        url: '#'
+                    },
+                    {
+                        title: '零信任架构实施指南',
+                        description: '如何在云环境中实施零信任安全架构',
+                        url: '#'
+                    },
+                    {
+                        title: '容器安全最佳实践',
+                        description: '保护容器化应用的安全措施和方法',
+                        url: '#'
+                    }
+                ];
+
+                let html = '<h4>搜索结果</h4>';
+                if (results.length > 0) {
+                    html += '<div class="list-group">';
+                    results.forEach(result => {
+                        html += `
+                            <a href="${result.url}" class="list-group-item list-group-item-action">
+                                <h5 class="mb-1">${result.title}</h5>
+                                <p class="mb-1">${result.description}</p>
+                            </a>
+                        `;
+                    });
+                    html += '</div>';
+                } else {
+                    html += '<p>没有找到相关结果</p>';
+                }
+
+                document.getElementById('searchResults').innerHTML = html;
+            }
+        });
+    </script>
+</body>
+</html>
